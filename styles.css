@@ -1,0 +1,246 @@
+:root {
+  --ink: #3f321d;
+  --muted: #7d704e;
+  --cream: #fff9e9;
+  --yellow: #f8c83e;
+  --yellow-light: #ffe886;
+  --gold: #d79619;
+  --green: #617a38;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: #f8efd4;
+  font-family: "DM Sans", sans-serif;
+}
+
+.garden {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
+  align-items: center;
+  gap: 2rem;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 8vw, 9rem);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.9), transparent 28%),
+    linear-gradient(120deg, #fffbed 0%, var(--cream) 52%, #f5e8bd 100%);
+}
+
+.sun-glow {
+  position: absolute;
+  top: -15rem;
+  right: -10rem;
+  width: 42rem;
+  height: 42rem;
+  border-radius: 50%;
+  background: rgba(255, 218, 81, 0.2);
+  filter: blur(4px);
+}
+
+.intro {
+  position: relative;
+  z-index: 1;
+  max-width: 34rem;
+}
+
+.eyebrow {
+  margin: 0 0 1.2rem;
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+h1 em {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.message {
+  margin: 2rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.bouquet {
+  position: relative;
+  align-self: stretch;
+  min-height: 32rem;
+  isolation: isolate;
+}
+
+.bouquet::after {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  left: 5%;
+  z-index: -1;
+  height: 8rem;
+  border-radius: 50%;
+  background: rgba(188, 145, 44, 0.17);
+  content: "";
+  filter: blur(24px);
+}
+
+.flower {
+  position: absolute;
+  width: 6.5rem;
+  height: 6.5rem;
+  animation: sway 4.5s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.flower--one {
+  top: 11%;
+  left: 11%;
+  transform: scale(0.95);
+}
+
+.flower--two {
+  top: 3%;
+  right: 18%;
+  animation-delay: -1.8s;
+  transform: scale(1.12);
+}
+
+.flower--three {
+  top: 22%;
+  left: 43%;
+  animation-delay: -3s;
+  transform: scale(0.78);
+}
+
+.petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.7rem;
+  height: 4.6rem;
+  border: 1px solid rgba(215, 150, 25, 0.25);
+  border-radius: 60% 60% 45% 45%;
+  background: linear-gradient(145deg, var(--yellow-light), var(--yellow));
+  box-shadow: inset -0.3rem -0.2rem 0.4rem rgba(205, 139, 16, 0.14);
+  transform-origin: 50% 100%;
+}
+
+.petal--1 { transform: translate(-50%, -100%) rotate(0deg); }
+.petal--2 { transform: translate(-50%, -100%) rotate(60deg); }
+.petal--3 { transform: translate(-50%, -100%) rotate(120deg); }
+.petal--4 { transform: translate(-50%, -100%) rotate(180deg); }
+.petal--5 { transform: translate(-50%, -100%) rotate(240deg); }
+.petal--6 { transform: translate(-50%, -100%) rotate(300deg); }
+
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0.35rem dotted #af7010;
+  border-radius: 50%;
+  background: #d69417;
+  box-shadow: 0 0 0 0.3rem rgba(255, 226, 91, 0.65);
+  transform: translate(-50%, -50%);
+}
+
+.stem {
+  position: absolute;
+  top: 87%;
+  left: 50%;
+  width: 0.35rem;
+  height: 14rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #4d682b, #829b46, #4d682b);
+  transform: translateX(-50%) rotate(-3deg);
+  transform-origin: top;
+}
+
+.leaf {
+  position: absolute;
+  top: 160%;
+  width: 3.8rem;
+  height: 1.6rem;
+  border-radius: 100% 0 100% 0;
+  background: #748b3d;
+  box-shadow: inset -0.4rem -0.2rem rgba(54, 88, 35, 0.18);
+}
+
+.leaf--left { left: 10%; transform: rotate(20deg); }
+.leaf--right { right: 2%; transform: scaleX(-1) rotate(20deg); }
+
+.grass {
+  position: absolute;
+  bottom: 6%;
+  width: 8rem;
+  height: 10rem;
+  border-left: 0.3rem solid rgba(97, 122, 56, 0.55);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.grass--one { left: 8%; }
+.grass--two { right: 10%; transform: scaleX(-1) rotate(-25deg); }
+
+.signature {
+  position: absolute;
+  right: 10%;
+  bottom: 0;
+  margin: 0;
+  color: var(--muted);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.signature span {
+  margin-left: 0.35rem;
+  color: var(--gold);
+  font-style: normal;
+}
+
+@keyframes sway {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 3deg; }
+}
+
+@media (max-width: 720px) {
+  .garden {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-top: 4.5rem;
+  }
+
+  .bouquet {
+    min-height: 27rem;
+    margin-top: -1rem;
+  }
+
+  .flower--one { left: 5%; }
+  .flower--two { right: 8%; }
+  .flower--three { left: 40%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower {
+    animation: none;
+  }
+}
